@@ -372,8 +372,8 @@
     resize(); requestAnimationFrame(draw);
 
     // Shared wishes board. Add Supabase URL + public anon/publishable key to enable cross-device sharing.
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+    const SUPABASE_URL = "https://cfngcjgyofpoubigttdv.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_UeZhnEZM1Q_g-PuwCokUnw_2h4eu4yy";
     const boardConfigured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
     const boardClient = boardConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
     const wishGrid = document.getElementById("wishGrid");
