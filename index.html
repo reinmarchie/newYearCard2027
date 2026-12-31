@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080b18" />
+  <title>Somewhere Between Stars — 2027</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+    :root {
+      --night: #080b18;
+      --night-2: #10172a;
+      --blue: #91a9d8;
+      --muted: #a2a9bb;
+      --cream: #f2eee6;
+      --gold: #d7bd8a;
+      --line: rgba(207, 219, 245, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream); background:
+        radial-gradient(ellipse at 50% 18%, rgba(62, 82, 132, .23), transparent 42%),
+        radial-gradient(ellipse at 85% 75%, rgba(63, 50, 105, .15), transparent 35%),
+        var(--night);
+      font-family: 'DM Sans', sans-serif; overflow-x: hidden;
+    }
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .grain {
+      position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .075;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+    }
+    main, footer { position: relative; z-index: 2; }
+    .nav {
+      width: min(1120px, calc(100% - 48px)); margin: auto; padding: 27px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font: 10px 'DM Mono', monospace; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .nav-mark { color: var(--gold); }
+    .hero {
+      min-height: 83vh; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; padding: 70px 24px 110px;
+    }
+    .eyebrow { color: var(--gold); font: 10px 'DM Mono', monospace; letter-spacing: .28em; text-transform: uppercase; }
+    .orbit {
+      width: 116px; height: 116px; border: 1px solid rgba(215,189,138,.25); border-radius: 50%;
+      display: grid; place-items: center; margin-bottom: 34px; position: relative;
+      box-shadow: 0 0 55px rgba(118,143,201,.09), inset 0 0 35px rgba(118,143,201,.06);
+    }
+    .orbit:before, .orbit:after { content: ''; position: absolute; border: 1px solid rgba(215,189,138,.16); border-radius: 50%; }
+    .orbit:before { inset: 10px; }
+    .orbit:after { width: 5px; height: 5px; background: var(--gold); border: 0; top: 10px; right: 18px; box-shadow: 0 0 13px var(--gold); }
+    .moon { font-size: 42px; color: #e5d8bd; text-shadow: 0 0 28px rgba(215,189,138,.4); }
+    h1 {
+      font: 500 clamp(3.2rem, 9vw, 7.8rem)/.98 'Playfair Display', serif;
+      letter-spacing: -.055em; margin: 0; max-width: 900px;
+    }
+    h1 em { color: var(--blue); font-weight: 500; }
+    .hero-sub { color: var(--muted); font: 11px 'DM Mono', monospace; letter-spacing: .12em; margin: 25px 0 0; }
+    .countdown {
+      display: flex; gap: clamp(18px, 5vw, 55px); margin-top: 55px;
+      padding: 20px 28px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .time { min-width: 48px; }
+    .time strong { display: block; font: 500 25px 'Playfair Display', serif; color: var(--cream); }
+    .time span { color: #778198; font: 8px 'DM Mono', monospace; letter-spacing: .16em; }
+    .scroll-note { margin-top: 48px; color: #78839a; font: 9px 'DM Mono', monospace; letter-spacing: .2em; text-transform: uppercase; }
+    .scroll-note span { display: block; font-size: 16px; margin-top: 9px; color: var(--gold); }
+    .section { width: min(900px, calc(100% - 48px)); margin: 0 auto; padding: 105px 0; }
+    .section-label { color: var(--gold); font: 9px 'DM Mono', monospace; letter-spacing: .24em; text-transform: uppercase; }
+    .intro { border-top: 1px solid var(--line); text-align: center; }
+    .intro h2 {
+      font: 500 clamp(2rem, 5vw, 4rem)/1.2 'Playfair Display', serif;
+      letter-spacing: -.035em; max-width: 720px; margin: 28px auto;
+    }
+    .intro h2 em { color: var(--blue); }
+    .intro p { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 560px; margin: auto; }
+    .letter-section { padding-top: 45px; }
+    .letter-card {
+      max-width: 700px; margin: auto; padding: clamp(28px, 6vw, 62px);
+      border: 1px solid rgba(207,219,245,.18);
+      background: linear-gradient(145deg, rgba(23,31,54,.78), rgba(12,16,31,.72));
+      box-shadow: 0 25px 90px rgba(0,0,0,.18); position: relative; overflow: hidden;
+    }
+    .letter-card:after { content: '✳'; position: absolute; right: 28px; top: 20px; color: rgba(215,189,138,.35); font-size: 22px; }
+    .letter-top { color: var(--gold); font: 9px 'DM Mono', monospace; letter-spacing: .2em; }
+    .letter-card h3 { font: italic 500 clamp(1.8rem, 4vw, 2.8rem) 'Playfair Display', serif; margin: 28px 0 18px; }
+    .letter-card p { color: #b9c0d0; font: 14px/2 'DM Sans', sans-serif; }
+    .letter-body { display: none; animation: appear .8s ease both; }
+    .letter-body.show { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .open-btn {
+      margin-top: 24px; background: transparent; border: 1px solid rgba(215,189,138,.55);
+      color: var(--gold); padding: 13px 19px; font: 9px 'DM Mono', monospace;
+      letter-spacing: .15em; text-transform: uppercase; cursor: pointer; transition: .25s;
+    }
+    .open-btn:hover { background: rgba(215,189,138,.1); border-color: var(--gold); }
+    .signature { color: var(--cream) !important; font: italic 500 21px 'Playfair Display' !important; margin-top: 25px; }
+    .closing { text-align: center; padding: 95px 24px 115px; }
+    .closing .big { font: 500 clamp(2.7rem, 8vw, 6.7rem)/1 'Playfair Display', serif; letter-spacing: -.05em; margin: 24px 0; }
+    .closing .big em { color: var(--blue); }
+    .closing p { color: var(--muted); font: 12px 'DM Mono', monospace; letter-spacing: .1em; }
+    footer {
+      border-top: 1px solid var(--line); padding: 22px 24px; text-align: center;
+      color: #69738a; font: 9px 'DM Mono', monospace; letter-spacing: .13em;
+    }
+    .spark { position: fixed; width: 3px; height: 3px; background: #f3d8a1; border-radius: 50%; pointer-events: none; z-index: 4; animation: burst 1.2s ease-out forwards; box-shadow: 0 0 10px #f3d8a1; }
+    @keyframes burst { to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
+    @media (max-width: 560px) {
+      .nav { width: calc(100% - 36px); }
+      .hero { min-height: 80vh; }
+      .countdown { gap: 15px; padding: 17px 13px; }
+      .time { min-width: 39px; }
+      .time strong { font-size: 21px; }
+      .section { width: calc(100% - 36px); padding: 78px 0; }
+    }
+
+    /* Mobile-first refinements for Android Chrome */
+    html { -webkit-text-size-adjust: 100%; }
+    body { min-width: 320px; -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 560px) {
+      .nav { width: calc(100% - 36px); padding: 20px 0; font-size: 8px; letter-spacing: .1em; }
+      .hero { min-height: 82svh; padding: 55px 18px 78px; }
+      .orbit { width: 88px; height: 88px; margin-bottom: 27px; }
+      .moon { font-size: 33px; }
+      h1 { font-size: clamp(3rem, 15vw, 5rem); }
+      .hero-sub { font-size: 8px; letter-spacing: .1em; line-height: 1.7; }
+      .countdown { width: min(100%, 350px); justify-content: space-between; gap: 8px; margin-top: 39px; }
+      .time { min-width: 0; flex: 1; }
+      .time strong { font-size: clamp(18px, 6vw, 23px); }
+      .time span { font-size: 7px; letter-spacing: .1em; }
+      .scroll-note { margin-top: 38px; font-size: 8px; }
+      .section { width: calc(100% - 38px); padding: 70px 0; }
+      .intro h2 { font-size: clamp(2rem, 9vw, 3rem); }
+      .intro p { font-size: 13px; line-height: 1.85; }
+      .letter-section { padding-top: 12px; }
+      .letter-card { padding: 29px 23px; }
+      .letter-card h3 { margin-top: 24px; }
+      .letter-card p { font-size: 13px; line-height: 1.85; }
+      .open-btn { min-height: 46px; padding: 14px 16px; font-size: 8px; }
+      .closing { padding: 75px 18px 90px; }
+      .closing p { font-size: 9px; }
+      footer { font-size: 8px; line-height: 1.8; }
+    }
+    @media (max-width: 360px) {
+      .nav span:last-child { letter-spacing: .04em; }
+      .countdown { padding-left: 8px; padding-right: 8px; }
+      .time span { font-size: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+    }
+
+    /* Midnight wishes board — added without changing the original page sections */
+    .wishes-section { width:min(900px,calc(100% - 48px)); margin:0 auto; padding:75px 0 95px; }
+    .wishes-heading { text-align:center; margin-bottom:26px; }
+    .wishes-heading h2 { font:500 clamp(2rem,5vw,3.7rem)/1.1 'Playfair Display',serif; margin:18px 0 12px; letter-spacing:-.035em; }
+    .wishes-heading h2 em { color:var(--blue); }
+    .wishes-heading p { color:var(--muted); font-size:13px; line-height:1.8; max-width:560px; margin:auto; }
+    .wish-board {
+      padding:clamp(17px,4vw,32px); border:1px solid rgba(207,219,245,.18); border-radius:4px;
+      background:
+        radial-gradient(ellipse at 18% 8%,rgba(91,116,170,.19),transparent 42%),
+        repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 5px),
+        linear-gradient(140deg,#19243b,#10192c 58%,#141d32);
+      box-shadow:0 24px 75px rgba(0,0,0,.22),inset 0 0 55px rgba(0,0,0,.15);
+    }
+    .wish-board-top,.wish-board-bottom { display:flex; justify-content:space-between; gap:12px; color:#94a2bf; font:8px 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; }
+    .wish-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:17px; margin:23px 0; }
+    .wish-note { min-height:145px; padding:20px 15px 16px; color:#202538; position:relative; box-shadow:3px 7px 17px rgba(0,0,0,.25); transform:rotate(var(--tilt,-1deg)); animation:noteIn .4s ease both; overflow-wrap:anywhere; }
+    .wish-note:before { content:''; position:absolute; top:8px; left:calc(50% - 4px); width:8px; height:8px; border-radius:50%; background:rgba(47,53,70,.35); }
+    .wish-note p { font:500 13px/1.55 'DM Sans',sans-serif; margin:9px 0 16px; white-space:pre-wrap; }
+    .wish-note small { font:9px 'DM Mono',monospace; opacity:.7; }
+    .wish-note time { position:absolute; right:11px; bottom:8px; font:8px 'DM Mono',monospace; opacity:.5; }
+    .wish-note.lavender { background:#c9c7e5; } .wish-note.blue { background:#b8cce2; }
+    .wish-note.yellow { background:#e8d69d; } .wish-note.rose { background:#e4c0c8; } .wish-note.sage { background:#c1d2c0; }
+    @keyframes noteIn { from {opacity:0;transform:translateY(-10px) rotate(0) scale(.95)} to {opacity:1;transform:translateY(0) rotate(var(--tilt,-1deg)) scale(1)} }
+    .wish-empty { grid-column:1/-1; min-height:155px; display:grid; place-items:center; text-align:center; color:#b4bfd5; font:italic 20px 'Playfair Display',serif; }
+    .wish-form { max-width:650px; margin:25px auto 0; padding:clamp(22px,4vw,34px); border:1px solid var(--line); background:linear-gradient(145deg,rgba(23,31,54,.78),rgba(12,16,31,.72)); }
+    .wish-form h3 { font:italic 500 27px 'Playfair Display',serif; margin:0 0 8px; }
+    .wish-form .wish-hint { color:var(--muted); font-size:12px; line-height:1.7; margin:0 0 18px; }
+    .wish-form label { display:block; color:#b7c1d5; font:9px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; margin:14px 0 7px; }
+    .wish-form input,.wish-form textarea { width:100%; border:1px solid rgba(198,211,240,.19); border-radius:2px; padding:12px 13px; color:var(--cream); background:rgba(5,9,20,.5); font:13px 'DM Sans',sans-serif; outline:none; }
+    .wish-form textarea { min-height:95px; resize:vertical; line-height:1.6; }
+    .wish-form input:focus,.wish-form textarea:focus { border-color:rgba(215,189,138,.65); }
+    .wish-colors { display:flex; gap:10px; flex-wrap:wrap; }
+    .wish-color { width:29px; height:29px; border:2px solid transparent; border-radius:50%; cursor:pointer; }
+    .wish-color[aria-pressed="true"] { outline:1px solid var(--cream); outline-offset:3px; }
+    .wish-color.lavender {background:#c9c7e5}.wish-color.blue {background:#b8cce2}.wish-color.yellow {background:#e8d69d}.wish-color.rose {background:#e4c0c8}.wish-color.sage {background:#c1d2c0}
+    .wish-submit { min-height:45px; margin-top:20px; padding:12px 18px; border:1px solid rgba(215,189,138,.55); color:var(--gold); background:rgba(215,189,138,.08); cursor:pointer; font:9px 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; }
+    .wish-submit:disabled { opacity:.55; cursor:wait; }
+    .wish-status { min-height:18px; margin:11px 0 0; color:#aebbd3; font-size:11px; line-height:1.5; }
+    .wish-status.error { color:#e7a9ad; }
+    @media(max-width:560px) {
+      .wishes-section { width:calc(100% - 36px); padding:55px 0 75px; }
+      .wish-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+      .wish-note { min-height:140px; padding:18px 12px 15px; }
+      .wish-note p { font-size:12px; }
+      .wish-submit { width:100%; }
+      .wish-board-top,.wish-board-bottom { font-size:7px; letter-spacing:.07em; }
+    }
+    @media(max-width:360px) { .wish-grid { grid-template-columns:1fr; } }
+
+  </style>
+</head>
+<body>
+  <canvas id="sky"></canvas><div class="grain"></div>
+  <main>
+    <nav class="nav">
+      <span class="nav-mark">✳ A small time capsule</span>
+      <span>31.12.26 — 01.01.27</span>
+    </nav>
+
+    <section class="hero">
+      <div class="orbit"><div class="moon">☾</div></div>
+      <div class="eyebrow">another orbit around the sun</div>
+      <h1>Meet me<br />in the <em>next chapter.</em></h1>
+      <p class="hero-sub">A NEW YEAR. AN UNWRITTEN SKY. 2027.</p>
+      <div class="countdown" aria-label="Countdown to 2027">
+        <div class="time"><strong id="days">00</strong><span>DAYS</span></div>
+        <div class="time"><strong id="hours">00</strong><span>HOURS</span></div>
+        <div class="time"><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <div class="time"><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+      <div class="scroll-note">there's a little note for you<span>↓</span></div>
+    </section>
+
+    <section class="section intro">
+      <div class="section-label">01 / a thought before midnight</div>
+      <h2>Somewhere between what <em>was</em><br />and what <em>could be.</em></h2>
+      <p>
+        Another year quietly finds its way to the end. Maybe not everything went as planned.
+        Maybe some moments were brighter than expected, and some simply taught us how to keep going.
+        Still, here we are — carrying stories, collecting little pieces of ourselves, and looking up.
+      </p>
+    </section>
+
+    <section class="section letter-section">
+      <div class="letter-card">
+        <div class="letter-top">A NOTE TO WHOEVER FINDS THIS — 2027</div>
+        <h3>Dear you,</h3>
+        <p>
+          Before the calendar turns, I hope you take a moment to appreciate the version of you
+          who made it through this year. Not every win had an audience. Not every hard day came
+          with an explanation. But every little step brought you here.
+        </p>
+        <button class="open-btn" id="openLetter" type="button">Open the rest of the note ↗</button>
+        <div class="letter-body" id="letterBody">
+          <p>
+            I hope the next year gives you reasons to be curious again. I hope you find places
+            that feel like home, people who make ordinary days feel golden, and the courage to
+            begin things before you feel completely ready.
+          </p>
+          <p>
+            May you leave behind what keeps you small, make room for what makes you feel alive,
+            and remember that a slow chapter is still a chapter worth living.
+          </p>
+          <p>
+            Here's to unexpected good news, late-night conversations, songs that become memories,
+            and little moments that turn out to mean everything.
+          </p>
+          <p class="signature">With hope, for all that comes next. ✦</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="wishes-section" id="wishes">
+      <div class="wishes-heading">
+        <div class="section-label">02 / a little space for everyone</div>
+        <h2>Leave a little <em>wish.</em></h2>
+        <p>A board for the things we hope for, the words we want to leave behind, and the little reminders we can share under the same sky.</p>
+      </div>
+      <div class="wish-board">
+        <div class="wish-board-top"><span>✦ the midnight wishes board</span><span>2027 / vol. 01</span></div>
+        <div class="wish-grid" id="wishGrid">
+          <div class="wish-empty">The board is waiting for its first little wish...</div>
+        </div>
+        <div class="wish-board-bottom"><span id="wishCount">0 LITTLE WISHES</span><span>pinned with hope ✦</span></div>
+      </div>
+      <form class="wish-form" id="wishForm">
+        <div class="section-label">03 / add your piece of starlight</div>
+        <h3>A note from you.</h3>
+        <p class="wish-hint">Leave a wish for the year, a kind word, or a tiny reminder for someone who might need it.</p>
+        <label for="wishAuthor">Your name <span style="opacity:.55">(optional)</span></label>
+        <input id="wishAuthor" maxlength="40" placeholder="Someone under the same sky">
+        <label for="wishMessage">Your wish</label>
+        <textarea id="wishMessage" maxlength="240" required placeholder="May this year bring..."></textarea>
+        <label>Choose your paper</label>
+        <div class="wish-colors">
+          <button class="wish-color lavender" type="button" data-color="lavender" aria-label="Lavender" aria-pressed="true"></button>
+          <button class="wish-color blue" type="button" data-color="blue" aria-label="Blue" aria-pressed="false"></button>
+          <button class="wish-color yellow" type="button" data-color="yellow" aria-label="Yellow" aria-pressed="false"></button>
+          <button class="wish-color rose" type="button" data-color="rose" aria-label="Rose" aria-pressed="false"></button>
+          <button class="wish-color sage" type="button" data-color="sage" aria-label="Sage" aria-pressed="false"></button>
+        </div>
+        <button class="wish-submit" id="wishSubmit" type="submit">Pin my wish to the board ↗</button>
+        <p class="wish-status" id="wishStatus" aria-live="polite">Leave a little something for the next person who visits.</p>
+      </form>
+    </section>
+
+    <section class="closing">
+      <div class="eyebrow">02 / the next page is yours</div>
+      <div class="big">Hello, <em>2027.</em></div>
+      <p>MAKE IT MEAN SOMETHING. MAKE IT YOURS.</p>
+    </section>
+  </main>
+  <footer>MADE UNDER THE SAME SKY · 127.0.0.1 / LOCAL SYMPHONY</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Countdown to midnight at the start of 2027, using the visitor's local time.
+    const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const pad = n => String(n).padStart(2, '0');
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const values = [
+        Math.floor(diff / 86400000),
+        Math.floor(diff / 3600000) % 24,
+        Math.floor(diff / 60000) % 60,
+        Math.floor(diff / 1000) % 60
+      ];
+      ['days','hours','minutes','seconds'].forEach((id, i) => {
+        document.getElementById(id).textContent = pad(values[i]);
+      });
+      if (diff === 0) document.querySelector('.hero-sub').textContent = 'THE YEAR HAS TURNED. WELCOME TO 2027.';
+    }
+    tick(); setInterval(tick, 1000);
+
+    // Open the letter and create a small celebratory sparkle.
+    const openBtn = document.getElementById('openLetter');
+    openBtn.addEventListener('click', () => {
+      document.getElementById('letterBody').classList.toggle('show');
+      openBtn.textContent = document.getElementById('letterBody').classList.contains('show')
+        ? 'Close the note ↑' : 'Open the rest of the note ↗';
+      for (let i = 0; i < 26; i++) {
+        const s = document.createElement('i');
+        s.className = 'spark';
+        s.style.left = (window.innerWidth / 2) + 'px';
+        s.style.top = (window.innerHeight * .55) + 'px';
+        s.style.setProperty('--x', (Math.random() * 260 - 130) + 'px');
+        s.style.setProperty('--y', (Math.random() * 220 - 110) + 'px');
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1300);
+      }
+    });
+
+    // Quiet star field.
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resize() {
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      stars = Array.from({length: Math.floor(window.innerWidth / 7)}, () => ({
+        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+        r: Math.random() * 1.15 + .25, phase: Math.random() * Math.PI * 2
+      }));
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      stars.forEach(s => {
+        const alpha = .25 + (Math.sin(t * .0007 + s.phase) + 1) * .28;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(215, 225, 245, ${alpha})`; ctx.fill();
+      });
+      requestAnimationFrame(draw);
+    }
+    window.addEventListener('resize', resize);
+    resize(); requestAnimationFrame(draw);
+
+    // Shared wishes board. Add Supabase URL + public anon/publishable key to enable cross-device sharing.
+    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+    const boardConfigured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
+    const boardClient = boardConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const wishGrid = document.getElementById("wishGrid");
+    const wishStatus = document.getElementById("wishStatus");
+    const wishCount = document.getElementById("wishCount");
+    const wishSubmit = document.getElementById("wishSubmit");
+    let wishColor = "lavender";
+    let previewWishes = [];
+
+    document.querySelectorAll(".wish-color").forEach(button => button.addEventListener("click", () => {
+      wishColor = button.dataset.color;
+      document.querySelectorAll(".wish-color").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    }));
+
+    function renderWishes(items) {
+      wishGrid.replaceChildren();
+      wishCount.textContent = `${items.length} LITTLE ${items.length === 1 ? "WISH" : "WISHES"}`;
+      if (!items.length) {
+        const empty = document.createElement("div");
+        empty.className = "wish-empty";
+        empty.textContent = "The board is waiting for its first little wish...";
+        wishGrid.append(empty);
+        return;
+      }
+      items.forEach((item, index) => {
+        const note = document.createElement("article");
+        const validColors = ["lavender","blue","yellow","rose","sage"];
+        note.className = `wish-note ${validColors.includes(item.color) ? item.color : "lavender"}`;
+        note.style.setProperty("--tilt", `${[-1.1,.7,-.5,1,-.8][index % 5]}deg`);
+        const message = document.createElement("p");
+        message.textContent = item.message;
+        const author = document.createElement("small");
+        author.textContent = `— ${item.author || "anonymous"}`;
+        const date = document.createElement("time");
+        const parsed = new Date(item.created_at);
+        date.textContent = Number.isNaN(parsed.getTime()) ? "" : parsed.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+        note.append(message,author,date);
+        wishGrid.append(note);
+      });
+    }
+
+    async function refreshWishes() {
+      if (!boardClient) {
+        renderWishes(previewWishes);
+        wishStatus.textContent = "Preview mode: connect Supabase to share notes between everyone's devices.";
+        return;
+      }
+      const {data,error} = await boardClient.from("wishes").select("id,author,message,color,created_at").order("created_at",{ascending:false}).limit(100);
+      if (error) {
+        wishStatus.textContent = "Couldn't load the shared board. Please refresh in a moment.";
+        wishStatus.className = "wish-status error";
+        return;
+      }
+      renderWishes(data || []);
+    }
+
+    document.getElementById("wishForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const message = document.getElementById("wishMessage").value.trim().slice(0,240);
+      const author = document.getElementById("wishAuthor").value.trim().slice(0,40) || "anonymous";
+      if (!message) return;
+      wishSubmit.disabled = true;
+      wishStatus.className = "wish-status";
+      wishStatus.textContent = "Pinning your wish...";
+      const newWish = {author,message,color:wishColor};
+      if (!boardClient) {
+        previewWishes.unshift({...newWish,created_at:new Date().toISOString()});
+        renderWishes(previewWishes);
+        wishStatus.textContent = "Added to this preview! Connect Supabase to share it with everyone.";
+      } else {
+        const {error} = await boardClient.from("wishes").insert(newWish);
+        if (error) {
+          wishStatus.textContent = "Your note couldn't be posted. Please try again.";
+          wishStatus.className = "wish-status error";
+        } else {
+          wishStatus.textContent = "Your wish is on the board. May it find its way. ✦";
+          await refreshWishes();
+        }
+      }
+      if (!wishStatus.classList.contains("error")) document.getElementById("wishMessage").value = "";
+      wishSubmit.disabled = false;
+    });
+
+    if (boardClient) {
+      refreshWishes();
+      boardClient.channel("shared-wishes")
+        .on("postgres_changes",{event:"*",schema:"public",table:"wishes"},refreshWishes)
+        .subscribe();
+    } else {
+      renderWishes([]);
+      wishStatus.textContent = "Preview mode: connect Supabase to share notes between everyone's devices.";
+    }
+
+  </script>
+</body>
+</html>
