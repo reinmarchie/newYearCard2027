@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#080b18" />
+  <script>document.documentElement.classList.add('js');</script>
   <title>Somewhere Between Stars — 2027</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
@@ -50,7 +51,12 @@
     }
     .orbit:before, .orbit:after { content: ''; position: absolute; border: 1px solid rgba(215,189,138,.16); border-radius: 50%; }
     .orbit:before { inset: 10px; }
-    .orbit:after { width: 5px; height: 5px; background: var(--gold); border: 0; top: 10px; right: 18px; box-shadow: 0 0 13px var(--gold); }
+    .orbit { --orbit-r: 57.5px; }
+    .orbit:after {
+      width: 5px; height: 5px; background: var(--gold); border: 0; box-shadow: 0 0 13px var(--gold);
+      top: calc(50% - 2.5px); left: calc(50% - 2.5px);
+      transform: rotate(39deg) translateY(calc(var(--orbit-r) * -1));
+    }
     .moon { font-size: 42px; color: #e5d8bd; text-shadow: 0 0 28px rgba(215,189,138,.4); }
     h1 {
       font: 500 clamp(3.2rem, 9vw, 7.8rem)/.98 'Playfair Display', serif;
@@ -87,9 +93,8 @@
     .letter-top { color: var(--gold); font: 9px 'DM Mono', monospace; letter-spacing: .2em; }
     .letter-card h3 { font: italic 500 clamp(1.8rem, 4vw, 2.8rem) 'Playfair Display', serif; margin: 28px 0 18px; }
     .letter-card p { color: #b9c0d0; font: 14px/2 'DM Sans', sans-serif; }
-    .letter-body { display: none; animation: appear .8s ease both; }
+    .letter-body { display: none; }
     .letter-body.show { display: block; }
-    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
     .open-btn {
       margin-top: 24px; background: transparent; border: 1px solid rgba(215,189,138,.55);
       color: var(--gold); padding: 13px 19px; font: 9px 'DM Mono', monospace;
@@ -122,7 +127,7 @@
     @media (max-width: 560px) {
       .nav { width: calc(100% - 36px); padding: 20px 0; font-size: 8px; letter-spacing: .1em; }
       .hero { min-height: 82svh; padding: 55px 18px 78px; }
-      .orbit { width: 88px; height: 88px; margin-bottom: 27px; }
+      .orbit { --orbit-r: 43.5px; width: 88px; height: 88px; margin-bottom: 27px; }
       .moon { font-size: 33px; }
       h1 { font-size: clamp(3rem, 15vw, 5rem); }
       .hero-sub { font-size: 8px; letter-spacing: .1em; line-height: 1.7; }
@@ -168,14 +173,13 @@
     }
     .wish-board-top,.wish-board-bottom { display:flex; justify-content:space-between; gap:12px; color:#94a2bf; font:8px 'DM Mono',monospace; letter-spacing:.13em; text-transform:uppercase; }
     .wish-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:17px; margin:23px 0; }
-    .wish-note { min-height:145px; padding:20px 15px 16px; color:#202538; position:relative; box-shadow:3px 7px 17px rgba(0,0,0,.25); transform:rotate(var(--tilt,-1deg)); animation:noteIn .4s ease both; overflow-wrap:anywhere; }
+    .wish-note { min-height:145px; padding:20px 15px 16px; color:#202538; position:relative; box-shadow:3px 7px 17px rgba(0,0,0,.25); transform:rotate(var(--tilt,-1deg)); overflow-wrap:anywhere; }
     .wish-note:before { content:''; position:absolute; top:8px; left:calc(50% - 4px); width:8px; height:8px; border-radius:50%; background:rgba(47,53,70,.35); }
     .wish-note p { font:500 13px/1.55 'DM Sans',sans-serif; margin:9px 0 16px; white-space:pre-wrap; }
     .wish-note small { font:9px 'DM Mono',monospace; opacity:.7; }
     .wish-note time { position:absolute; right:11px; bottom:8px; font:8px 'DM Mono',monospace; opacity:.5; }
     .wish-note.lavender { background:#c9c7e5; } .wish-note.blue { background:#b8cce2; }
     .wish-note.yellow { background:#e8d69d; } .wish-note.rose { background:#e4c0c8; } .wish-note.sage { background:#c1d2c0; }
-    @keyframes noteIn { from {opacity:0;transform:translateY(-10px) rotate(0) scale(.95)} to {opacity:1;transform:translateY(0) rotate(var(--tilt,-1deg)) scale(1)} }
     .wish-empty { grid-column:1/-1; min-height:155px; display:grid; place-items:center; text-align:center; color:#b4bfd5; font:italic 20px 'Playfair Display',serif; }
     .wish-form { max-width:650px; margin:25px auto 0; padding:clamp(22px,4vw,34px); border:1px solid var(--line); background:linear-gradient(145deg,rgba(23,31,54,.78),rgba(12,16,31,.72)); }
     .wish-form h3 { font:italic 500 27px 'Playfair Display',serif; margin:0 0 8px; }
@@ -202,6 +206,62 @@
     }
     @media(max-width:360px) { .wish-grid { grid-template-columns:1fr; } }
 
+    /* Motion — everything here is skipped for visitors who ask for reduced motion */
+    h1 .line { display: block; }
+    @media (prefers-reduced-motion: no-preference) {
+      :root { --drift: cubic-bezier(.16, 1, .3, 1); }
+
+      /* Opening sequence */
+      .nav, .orbit, .hero .eyebrow, h1 .line, .hero-sub, .countdown, .scroll-note {
+        animation: rise 1.3s var(--drift) backwards;
+      }
+      .hero .eyebrow { animation-delay: .25s; }
+      h1 .line { animation-duration: 1.7s; animation-delay: .4s; }
+      h1 .line + .line { animation-delay: .62s; }
+      .hero-sub { animation-delay: .95s; }
+      .countdown { animation-delay: 1.15s; }
+      .scroll-note { animation-delay: 1.5s; }
+
+      /* Always in motion */
+      .orbit:after { animation: orbit 16s linear infinite; }
+      .moon { animation: sway 8s ease-in-out infinite alternate; }
+      .scroll-note span { animation: nudge 2.4s ease-in-out infinite; }
+      .letter-card:after { animation: turn 24s linear infinite; }
+
+      /* Sections drift in on scroll; .js keeps them visible if scripts are off */
+      .js .reveal {
+        opacity: 0; transform: translateY(30px);
+        transition: opacity 1.1s ease, transform 1.3s var(--drift);
+        transition-delay: var(--wait, 0s);
+      }
+      .js .reveal.in { opacity: 1; transform: none; }
+
+      .letter-body.show p { animation: rise 1.1s var(--drift) backwards; }
+      .letter-body.show p:nth-child(2) { animation-delay: .18s; }
+      .letter-body.show p:nth-child(3) { animation-delay: .36s; }
+      .letter-body.show p:nth-child(4) { animation-delay: .6s; }
+
+      /* Notes get pinned one by one once the board is on screen */
+      .wish-note { transition: transform .45s var(--drift), box-shadow .45s ease; }
+      .wish-note.is-new { animation: pin .7s var(--drift) backwards; animation-delay: var(--wait, 0s); }
+      .wish-board:not(.in) .wish-note.is-new { animation-play-state: paused; }
+      .wish-color { transition: transform .3s var(--drift); }
+      .wish-color[aria-pressed="true"] { transform: scale(1.12); }
+      .wish-submit { transition: background .25s, border-color .25s, transform .15s; }
+      .open-btn:active, .wish-submit:active { transform: scale(.97); }
+      @media (hover: hover) {
+        .wish-note:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 5px 16px 28px rgba(0,0,0,.35); }
+        .wish-color:hover { transform: scale(1.12); }
+        .wish-submit:hover { background: rgba(215,189,138,.16); border-color: var(--gold); }
+      }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(26px); filter: blur(7px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    @keyframes orbit { from { transform: rotate(39deg) translateY(calc(var(--orbit-r) * -1)); } to { transform: rotate(399deg) translateY(calc(var(--orbit-r) * -1)); } }
+    @keyframes sway { from { transform: translateY(2px) rotate(-7deg); } to { transform: translateY(-3px) rotate(7deg); } }
+    @keyframes nudge { 0%, 100% { transform: none; } 50% { transform: translateY(7px); } }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @keyframes pin { from { opacity: 0; transform: translateY(-26px) rotate(5deg) scale(1.08); } to { opacity: 1; transform: rotate(var(--tilt, -1deg)); } }
+
   </style>
 </head>
 <body>
@@ -215,7 +275,7 @@
     <section class="hero">
       <div class="orbit"><div class="moon">☾</div></div>
       <div class="eyebrow">another orbit around the sun</div>
-      <h1>Meet me<br />in the <em>next chapter.</em></h1>
+      <h1><span class="line">Meet me </span><span class="line">in the <em>next chapter.</em></span></h1>
       <p class="hero-sub">A NEW YEAR. AN UNWRITTEN SKY. 2027.</p>
       <div class="countdown" aria-label="Countdown to 2027">
         <div class="time"><strong id="days">00</strong><span>DAYS</span></div>
@@ -227,9 +287,9 @@
     </section>
 
     <section class="section intro">
-      <div class="section-label">01 / a thought before midnight</div>
-      <h2>Somewhere between what <em>was</em><br />and what <em>could be.</em></h2>
-      <p>
+      <div class="section-label reveal">01 / a thought before midnight</div>
+      <h2 class="reveal">Somewhere between what <em>was</em><br />and what <em>could be.</em></h2>
+      <p class="reveal">
         Another year quietly finds its way to the end. Maybe not everything went as planned.
         Maybe some moments were brighter than expected, and some simply taught us how to keep going.
         Still, here we are — carrying stories, collecting little pieces of ourselves, and looking up.
@@ -237,7 +297,7 @@
     </section>
 
     <section class="section letter-section">
-      <div class="letter-card">
+      <div class="letter-card reveal">
         <div class="letter-top">A NOTE TO WHOEVER FINDS THIS — 2027</div>
         <h3>Dear you,</h3>
         <p>
@@ -267,19 +327,19 @@
 
 
     <section class="wishes-section" id="wishes">
-      <div class="wishes-heading">
+      <div class="wishes-heading reveal">
         <div class="section-label">02 / a little space for everyone</div>
         <h2>Leave a little <em>wish.</em></h2>
         <p>A board for the things we hope for, the words we want to leave behind, and the little reminders we can share under the same sky.</p>
       </div>
-      <div class="wish-board">
+      <div class="wish-board reveal" id="wishBoard">
         <div class="wish-board-top"><span>✦ the midnight wishes board</span><span>2027 / vol. 01</span></div>
         <div class="wish-grid" id="wishGrid">
           <div class="wish-empty">The board is waiting for its first little wish...</div>
         </div>
         <div class="wish-board-bottom"><span id="wishCount">0 LITTLE WISHES</span><span>pinned with hope ✦</span></div>
       </div>
-      <form class="wish-form" id="wishForm">
+      <form class="wish-form reveal" id="wishForm">
         <div class="section-label">03 / add your piece of starlight</div>
         <h3>A note from you.</h3>
         <p class="wish-hint">Leave a wish for the year, a kind word, or a tiny reminder for someone who might need it.</p>
@@ -301,18 +361,31 @@
     </section>
 
     <section class="closing">
-      <div class="eyebrow">02 / the next page is yours</div>
-      <div class="big">Hello, <em>2027.</em></div>
-      <p>MAKE IT MEAN SOMETHING. MAKE IT YOURS.</p>
+      <div class="eyebrow reveal">02 / the next page is yours</div>
+      <div class="big reveal" id="hello">Hello, <em>2027.</em></div>
+      <p class="reveal" style="--wait:.2s">MAKE IT MEAN SOMETHING. MAKE IT YOURS.</p>
     </section>
   </main>
   <footer>MADE UNDER THE SAME SKY · 127.0.0.1 / LOCAL SYMPHONY</footer>
 
+  <script>
+    // Sections drift in as they reach the screen. Runs before the Supabase
+    // download so a slow connection never leaves the page blank.
+    const revealer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      revealer.unobserve(entry.target);
+    }), {rootMargin: '0px 0px -10% 0px'});
+    document.querySelectorAll('.reveal').forEach(el => revealer.observe(el));
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     // Countdown to midnight at the start of 2027, using the visitor's local time.
     const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
     const pad = n => String(n).padStart(2, '0');
+    let waitingForMidnight = Date.now() < target;
     function tick() {
       const diff = Math.max(0, target - Date.now());
       const values = [
@@ -322,54 +395,166 @@
         Math.floor(diff / 1000) % 60
       ];
       ['days','hours','minutes','seconds'].forEach((id, i) => {
-        document.getElementById(id).textContent = pad(values[i]);
+        const el = document.getElementById(id);
+        const next = pad(values[i]);
+        if (el.textContent === next) return;
+        el.textContent = next;
+        if (!calm.matches) el.animate(
+          [{opacity: 0, transform: 'translateY(-.4em)'}, {opacity: 1, transform: 'none'}],
+          {duration: 420, easing: 'cubic-bezier(.16, 1, .3, 1)'}
+        );
       });
+      if (diff === 0 && waitingForMidnight) {
+        waitingForMidnight = false;
+        fireworks(26);
+      }
       if (diff === 0) document.querySelector('.hero-sub').textContent = 'THE YEAR HAS TURNED. WELCOME TO 2027.';
     }
-    tick(); setInterval(tick, 1000);
 
-    // Open the letter and create a small celebratory sparkle.
-    const openBtn = document.getElementById('openLetter');
-    openBtn.addEventListener('click', () => {
-      document.getElementById('letterBody').classList.toggle('show');
-      openBtn.textContent = document.getElementById('letterBody').classList.contains('show')
-        ? 'Close the note ↑' : 'Open the rest of the note ↗';
+    // A small burst of sparks from the middle of an element.
+    function sparkle(el) {
+      if (calm.matches) return;
+      const box = el.getBoundingClientRect();
       for (let i = 0; i < 26; i++) {
         const s = document.createElement('i');
         s.className = 'spark';
-        s.style.left = (window.innerWidth / 2) + 'px';
-        s.style.top = (window.innerHeight * .55) + 'px';
+        s.style.left = (box.left + box.width / 2) + 'px';
+        s.style.top = (box.top + box.height / 2) + 'px';
         s.style.setProperty('--x', (Math.random() * 260 - 130) + 'px');
         s.style.setProperty('--y', (Math.random() * 220 - 110) + 'px');
         document.body.appendChild(s);
         setTimeout(() => s.remove(), 1300);
       }
+    }
+
+    // Open the letter with a small celebratory sparkle.
+    const openBtn = document.getElementById('openLetter');
+    openBtn.addEventListener('click', () => {
+      const open = document.getElementById('letterBody').classList.toggle('show');
+      sparkle(openBtn);
+      openBtn.textContent = open ? 'Close the note ↑' : 'Open the rest of the note ↗';
     });
 
-    // Quiet star field.
+    // The sky: twinkling stars with a little depth, shooting stars, and fireworks.
     const canvas = document.getElementById('sky');
     const ctx = canvas.getContext('2d');
-    let stars = [];
+    const between = (min, max) => min + Math.random() * (max - min);
+    const fireworkColors = ['243,216,161', '215,189,138', '145,169,216', '201,199,229', '228,192,200', '242,238,230'];
+    let width = 0, height = 0, stars = [], meteors = [], embers = [], launches = [];
+    let nextMeteor = 2600, lastFrame = 0, frameId = 0;
+
     function resize() {
-      canvas.width = window.innerWidth * devicePixelRatio;
-      canvas.height = window.innerHeight * devicePixelRatio;
+      const widthChanged = width !== window.innerWidth;
+      width = window.innerWidth; height = window.innerHeight;
+      canvas.width = width * devicePixelRatio;
+      canvas.height = height * devicePixelRatio;
       ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-      stars = Array.from({length: Math.floor(window.innerWidth / 7)}, () => ({
-        x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+      // Mobile address bars change the height constantly; only a new width needs new stars.
+      if (widthChanged) stars = Array.from({length: Math.floor(width / 7)}, () => ({
+        x: Math.random(), y: Math.random(),
         r: Math.random() * 1.15 + .25, phase: Math.random() * Math.PI * 2
       }));
+      if (calm.matches) drawStars(0);
     }
-    function draw(t) {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    function drawStars(t) {
+      ctx.clearRect(0, 0, width, height);
+      const scrolled = calm.matches ? 0 : window.scrollY;
       stars.forEach(s => {
         const alpha = .25 + (Math.sin(t * .0007 + s.phase) + 1) * .28;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        // Bigger stars feel closer, so they move further as the page scrolls.
+        const y = (((s.y * height - scrolled * s.r * .12) % height) + height) % height;
+        ctx.beginPath(); ctx.arc(s.x * width, y, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(215, 225, 245, ${alpha})`; ctx.fill();
       });
-      requestAnimationFrame(draw);
+    }
+
+    function drawMeteors(t, dt) {
+      if (t > nextMeteor) {
+        const speed = between(520, 760), angle = between(.38, .62), side = Math.random() < .5 ? 1 : -1;
+        meteors.push({
+          x: side > 0 ? between(-.05, .5) * width : between(.5, 1.05) * width, y: between(.02, .35) * height,
+          vx: Math.cos(angle) * speed * side, vy: Math.sin(angle) * speed, age: 0, life: between(.8, 1.2)
+        });
+        nextMeteor = t + between(4500, 10000);
+      }
+      meteors = meteors.filter(m => (m.age += dt) < m.life);
+      meteors.forEach(m => {
+        m.x += m.vx * dt; m.y += m.vy * dt;
+        const glow = Math.sin(Math.PI * m.age / m.life);
+        const tailX = m.x - m.vx * .2 * glow, tailY = m.y - m.vy * .2 * glow;
+        const tail = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+        tail.addColorStop(0, `rgba(242, 238, 230, ${.9 * glow})`);
+        tail.addColorStop(1, 'rgba(145, 169, 216, 0)');
+        ctx.strokeStyle = tail; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tailX, tailY); ctx.stroke();
+      });
+    }
+
+    // Queue a number of fireworks; they bloom behind the text, one after another.
+    function fireworks(count) {
+      if (calm.matches) return;
+      let wait = 0;
+      for (let i = 0; i < count; i++) {
+        launches.push(wait);
+        wait += between(.18, .75);
+      }
+    }
+
+    function burst() {
+      const x = between(.12, .88) * width, y = between(.12, .55) * height;
+      const reach = between(.75, 1.15) * Math.min(260, width * .5);
+      const main = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+      const accent = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+      for (let i = 0; i < 72; i++) {
+        const angle = Math.random() * Math.PI * 2, speed = reach * Math.sqrt(between(.15, 1)) * 1.9;
+        embers.push({
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          age: 0, life: between(1.3, 2.3), color: i % 4 ? main : accent
+        });
+      }
+    }
+
+    function drawFireworks(dt) {
+      launches = launches.map(wait => wait - dt).filter(wait => {
+        if (wait <= 0) burst();
+        return wait > 0;
+      });
+      const drag = Math.exp(-2 * dt);
+      embers = embers.filter(e => (e.age += dt) < e.life);
+      ctx.lineCap = 'round'; ctx.lineWidth = 1.7;
+      embers.forEach(e => {
+        e.vx *= drag; e.vy = e.vy * drag + 60 * dt;
+        e.x += e.vx * dt; e.y += e.vy * dt;
+        ctx.strokeStyle = `rgba(${e.color}, ${Math.pow(1 - e.age / e.life, 1.4) * .9})`;
+        ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x - e.vx * .05, e.y - e.vy * .05 - .1); ctx.stroke();
+      });
+    }
+
+    function draw(t) {
+      const dt = Math.min(.05, (t - lastFrame) / 1000);
+      lastFrame = t;
+      drawStars(t); drawMeteors(t, dt); drawFireworks(dt);
+      frameId = requestAnimationFrame(draw);
+    }
+    function startSky() {
+      cancelAnimationFrame(frameId);
+      meteors = []; embers = []; launches = [];
+      if (calm.matches) drawStars(0);
+      else frameId = requestAnimationFrame(draw);
     }
     window.addEventListener('resize', resize);
-    resize(); requestAnimationFrame(draw);
+    calm.addEventListener('change', startSky);
+    resize(); startSky();
+
+    tick(); setInterval(tick, 1000);
+    // Anyone arriving after midnight still gets a welcome.
+    if (!waitingForMidnight) setTimeout(() => fireworks(9), 1400);
+
+    // "Hello, 2027." sets off a few more whenever it comes into view.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !launches.length) fireworks(5);
+    }, {threshold: .6}).observe(document.getElementById('hello'));
 
     // Shared wishes board. Add Supabase URL + public anon/publishable key to enable cross-device sharing.
     const SUPABASE_URL = "https://cfngcjgyofpoubigttdv.supabase.co";
@@ -382,6 +567,8 @@
     const wishSubmit = document.getElementById("wishSubmit");
     let wishColor = "lavender";
     let previewWishes = [];
+    const seenWishes = new Set();
+    let shownWishes = null;
 
     document.querySelectorAll(".wish-color").forEach(button => button.addEventListener("click", () => {
       wishColor = button.dataset.color;
@@ -389,6 +576,11 @@
     }));
 
     function renderWishes(items) {
+      // Skip identical refreshes so notes mid-animation aren't interrupted.
+      const keys = items.map(item => String(item.id ?? item.created_at));
+      if (keys.join() === shownWishes) return;
+      shownWishes = keys.join();
+      let fresh = 0;
       wishGrid.replaceChildren();
       wishCount.textContent = `${items.length} LITTLE ${items.length === 1 ? "WISH" : "WISHES"}`;
       if (!items.length) {
@@ -403,6 +595,11 @@
         const validColors = ["lavender","blue","yellow","rose","sage"];
         note.className = `wish-note ${validColors.includes(item.color) ? item.color : "lavender"}`;
         note.style.setProperty("--tilt", `${[-1.1,.7,-.5,1,-.8][index % 5]}deg`);
+        if (!seenWishes.has(keys[index])) {
+          seenWishes.add(keys[index]);
+          note.classList.add("is-new");
+          note.style.setProperty("--wait", `${Math.min(fresh++, 14) * .08}s`);
+        }
         const message = document.createElement("p");
         message.textContent = item.message;
         const author = document.createElement("small");
@@ -442,6 +639,7 @@
       if (!boardClient) {
         previewWishes.unshift({...newWish,created_at:new Date().toISOString()});
         renderWishes(previewWishes);
+        sparkle(wishSubmit);
         wishStatus.textContent = "Added to this preview! Connect Supabase to share it with everyone.";
       } else {
         const {error} = await boardClient.from("wishes").insert(newWish);
@@ -450,6 +648,7 @@
           wishStatus.className = "wish-status error";
         } else {
           wishStatus.textContent = "Your wish is on the board. May it find its way. ✦";
+          sparkle(wishSubmit);
           await refreshWishes();
         }
       }
